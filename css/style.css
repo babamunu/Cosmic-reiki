@@ -22,9 +22,34 @@ label{display:block;color:#e9e1f8;font-size:12px;margin:13px 0}input:not([type=c
 footer{display:flex;justify-content:space-between;gap:10px;padding:18px;border-top:1px solid var(--line);color:#8f85a7;font-size:9px;letter-spacing:1px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0e8ff;color:#211833;padding:12px 18px;border-radius:22px;font-size:12px;transition:.25s;z-index:30;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:600px){main{padding-top:36px}.hero{padding-top:36px}.course-list{grid-template-columns:1fr 1fr}}
 
-/* Cosmic Reiki artwork: the user's selected image is the sole hero artwork. */
-.hero-image-spacer{height:0}
-@media(max-width:420px){
-  .hero{padding-top:clamp(225px,68vw,300px)}
-  .hero::before,.hero::after{left:-16px;width:calc(100% + 32px)}
+
+/* Cosmic Reiki hero background */
+.hero {
+    position: relative;
+    isolation: isolate;
+    background:
+        linear-gradient(
+            rgba(23, 12, 29, 0.48),
+            rgba(23, 12, 29, 0.68)
+        ),
+        url('../reiki-background.png') center 45% / cover no-repeat !important;
+
+    padding: clamp(100px, 18vw, 160px) 16px 48px;
+    border-radius: 0 0 24px 24px;
+}
+
+.hero-image-spacer {
+    display: none;
+}
+
+.hero::before,
+.hero::after {
+    content: none;
+}
+
+@media (max-width: 420px) {
+    .hero {
+        padding: 100px 16px 40px;
+        background-position: center 45%;
+    }
 }
