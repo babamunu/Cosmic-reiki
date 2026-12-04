@@ -55,24 +55,59 @@
           <button class="tab active" data-auth="register">Register</button>
           <button class="tab" data-auth="signin">Sign in</button>
         </div>
-        <form id="registerForm">
-          <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
-          <label>Date of birth<input name="dob" type="date" required></label>
-          <label>Age<input name="age" id="ageField" readonly placeholder="Calculated from date of birth"></label>
-          <label>Mobile number<input name="mobile" type="tel" required inputmode="tel" placeholder="Your mobile number"></label>
-          <label>Place<input name="place" required placeholder="City, State"></label>
-          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
-          <label class="check-label"><input type="checkbox" required> I agree to the Privacy Policy and Terms.</label>
-          <button class="primary-btn full" type="submit">Create account</button>
-        </form>
-        <form id="signinForm" class="hidden">
-          <label>Email or mobile number<input name="identity" required placeholder="Email or mobile number"></label>
-          <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-          <button class="primary-btn full" type="submit">Sign in</button>
-        </form>
-        <p class="small-note">Guest access is available from the home screen. This prototype stores demo data only on this device.</p>
-      </div>
-    </section>
+        
+<form id="registerForm">
+  <label>Full name
+    <input name="name" required autocomplete="name" placeholder="Your full name">
+  </label>
+
+  <label>Email address
+    <input name="email" type="email" required autocomplete="email" placeholder="Your email address">
+  </label>
+
+  <label>Date of birth
+    <input name="dob" type="date" required>
+  </label>
+
+  <label>Age
+    <input name="age" id="ageField" readonly placeholder="Calculated from date of birth">
+  </label>
+
+  <label>Mobile number
+    <input name="mobile" type="tel" required inputmode="tel" placeholder="Your mobile number">
+  </label>
+
+  <label>Place
+    <input name="place" required placeholder="City, State">
+  </label>
+
+  <label>Password
+    <input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+  </label>
+
+  <label class="check-label">
+    <input type="checkbox" required>
+    I agree to the Privacy Policy and Terms.
+  </label>
+
+  <button class="primary-btn full" type="submit">Create account</button>
+</form>
+
+<form id="signinForm" class="hidden">
+  <label>Email address
+    <input name="identity" type="email" required autocomplete="email" placeholder="Your registered email">
+  </label>
+
+  <label>Password
+    <input name="password" type="password" required autocomplete="current-password">
+  </label>
+
+  <button class="primary-btn full" type="submit">Sign in</button>
+</form>
+
+<p class="small-note">
+  Your account and learning progress will be securely stored online.
+</p>
 
     <section class="view" id="learnView">
       <div class="page-heading"><p class="eyebrow">YOUR LEARNING PATH</p><h1>Learn Reiki</h1><p>Explore the programmes and view the fee for each level.</p></div>
