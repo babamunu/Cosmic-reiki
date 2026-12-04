@@ -1,4 +1,66 @@
-          <link rel="stylesheet" href="/Cosmic-reiki/css/style.css?v=5">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090b1d">
+  <title>Cosmic Reiki</title>
+  <link rel="stylesheet" href="/Cosmic-reiki/css/style.css?v=6">
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">✧</span> COSMIC REIKI</a>
+    <div class="top-actions">
+      <button class="text-btn" id="accountBtn">Sign in</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <nav class="drawer hidden" id="drawer">
+    <button class="drawer-close" id="closeMenu">×</button>
+    <p class="eyebrow">EXPLORE</p>
+    <button class="nav-link" data-view="home">✧ Home · Free Reiki</button>
+    <button class="nav-link" data-view="learn">☼ Learn Reiki · Courses</button>
+    <button class="nav-link" data-view="enrollments">♧ My Enrollments</button>
+    <button class="nav-link" data-view="payments">▣ Payment History</button>
+    <button class="nav-link" data-view="profile">◉ My Profile</button>
+    <div class="drawer-note">Daily Reiki is free. Course lessons require enrollment.</div>
+  </nav>
+  <div class="scrim hidden" id="scrim"></div>
+
+  <main id="app">
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="hero-image-spacer" aria-hidden="true"></div>
+        <p class="eyebrow">A MOMENT OF STILLNESS</p>
+        <h1>GET YOUR<br><span>FREE REIKI</span></h1>
+        <p class="lead">Relax your mind. Restore your energy. Make space for calm.</p>
+        <div class="date-chip" id="todayLabel"></div>
+        <button class="primary-btn" id="playTodayBtn">▶ &nbsp; RECEIVE TODAY'S REIKI</button>
+        <p class="small-note" id="dailyStatus">Your daily session is ready.</p>
+      </div>
+      <section class="content-card">
+        <p class="eyebrow">YOUR DAILY MOMENT</p>
+        <h2>Come as you are.</h2>
+        <p>Take a quiet moment for yourself. Choose a comfortable place, relax, and follow the guidance in today's session.</p>
+        <p class="disclaimer">Reiki is a complementary wellbeing practice and is not a substitute for medical advice or treatment.</p>
+      </section>
+    </section>
+
+    <section class="view" id="authView">
+      <div class="page-heading"><p class="eyebrow">WELCOME</p><h1>Join the journey</h1><p>Create an account or sign in to keep your course progress.</p></div>
+      <div class="content-card">
+        <div class="tab-row">
+          <button class="tab active" data-auth="register">Register</button>
+          <button class="tab" data-auth="signin">Sign in</button>
+        </div>
+        <form id="registerForm">
+          <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Date of birth<input name="dob" type="date" required></label>
+          <label>Age<input name="age" id="ageField" readonly placeholder="Calculated from date of birth"></label>
+          <label>Mobile number<input name="mobile" type="tel" required inputmode="tel" placeholder="Your mobile number"></label>
+          <label>Place<input name="place" required placeholder="City, State"></label>
           <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
           <label class="check-label"><input type="checkbox" required> I agree to the Privacy Policy and Terms.</label>
           <button class="primary-btn full" type="submit">Create account</button>
