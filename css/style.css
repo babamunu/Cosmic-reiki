@@ -31,35 +31,39 @@ footer{display:flex;justify-content:space-between;gap:10px;padding:18px;border-t
     border-radius: 0;
 }
 
+
 .hero::before {
     content: "";
     position: absolute;
     z-index: -1;
     pointer-events: none;
-    inset: -18px -16px;
+    inset: -24px -20px;
 
     background:
         linear-gradient(
-            rgba(23, 12, 29, 0.20),
+            rgba(23, 12, 29, 0.12),
             rgba(23, 12, 29, 0.42)
         ),
-        url('../reiki-background.png')
-        center 45% / cover no-repeat;
+        url('../reiki-background.png') center 45% / cover no-repeat;
 
-    -webkit-mask-image:
-        radial-gradient(
-            ellipse 82% 78% at center,
-            #000 58%,
-            transparent 100%
-        );
+    -webkit-mask-image: radial-gradient(
+        ellipse 78% 72% at 50% 50%,
+        #000 38%,
+        rgba(0, 0, 0, 0.9) 58%,
+        transparent 100%
+    );
 
-    mask-image:
-        radial-gradient(
-            ellipse 82% 78% at center,
-            #000 58%,
-            transparent 100%
-        );
+    mask-image: radial-gradient(
+        ellipse 78% 72% at 50% 50%,
+        #000 38%,
+        rgba(0, 0, 0, 0.9) 58%,
+        transparent 100%
+    );
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
 }
+
 
 .hero::after {
     content: none !important;
