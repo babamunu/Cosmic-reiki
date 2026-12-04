@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090b1d">
+  <title>Cosmic Reiki</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">✧</span> COSMIC REIKI</a>
+    <div class="top-actions">
+      <button class="text-btn" id="accountBtn">Sign in</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <nav class="drawer hidden" id="drawer">
+    <button class="drawer-close" id="closeMenu">×</button>
+    <p class="eyebrow">EXPLORE</p>
+    <button class="nav-link" data-view="home">✧ Home · Free Reiki</button>
+    <button class="nav-link" data-view="learn">☼ Learn Reiki · Courses</button>
+    <button class="nav-link" data-view="enrollments">♧ My Enrollments</button>
+    <button class="nav-link" data-view="payments">▣ Payment History</button>
+    <button class="nav-link" data-view="profile">◉ My Profile</button>
+    <div class="drawer-note">Daily Reiki is free. Course lessons require enrollment.</div>
+  </nav>
+  <div class="scrim hidden" id="scrim"></div>
+
+  <main id="app">
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="orb-wrap"><div class="orb"><span>✧</span></div></div>
+        <p class="eyebrow">A MOMENT OF STILLNESS</p>
+        <h1>GET YOUR<br><span>FREE REIKI</span></h1>
+        <p class="lead">Relax your mind. Restore your energy. Make space for calm.</p>
+        <div class="date-chip" id="todayLabel"></div>
+        <button class="primary-btn" id="playTodayBtn">▶ &nbsp; WATCH TODAY'S REIKI</button>
+        <p class="small-note" id="dailyStatus">Your daily session is ready.</p>
+      </div>
+      <section class="content-card">
+        <p class="eyebrow">YOUR DAILY MOMENT</p>
+        <h2>Come as you are.</h2>
+        <p>Take a quiet moment for yourself. Choose a comfortable place, relax, and follow the guidance in today's session.</p>
+        <p class="disclaimer">Reiki is a complementary wellbeing practice and is not a substitute for medical advice or treatment.</p>
+      </section>
+    </section>
+
+    <section class="view" id="authView">
+      <div class="page-heading"><p class="eyebrow">WELCOME</p><h1>Join the journey</h1><p>Create an account or sign in to keep your course progress.</p></div>
+      <div class="content-card">
+        <div class="tab-row">
+          <button class="tab active" data-auth="register">Register</button>
+          <button class="tab" data-auth="signin">Sign in</button>
+        </div>
+        <form id="registerForm">
+          <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Date of birth<input name="dob" type="date" required></label>
+          <label>Age<input name="age" id="ageField" readonly placeholder="Calculated from date of birth"></label>
+          <label>Mobile number<input name="mobile" type="tel" required inputmode="tel" placeholder="Your mobile number"></label>
+          <label>Place<input name="place" required placeholder="City, State"></label>
+          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <label class="check-label"><input type="checkbox" required> I agree to the Privacy Policy and Terms.</label>
+          <button class="primary-btn full" type="submit">Create account</button>
+        </form>
+        <form id="signinForm" class="hidden">
+          <label>Email or mobile number<input name="identity" required placeholder="Email or mobile number"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="primary-btn full" type="submit">Sign in</button>
+        </form>
+        <p class="small-note">Guest access is available from the home screen. This prototype stores demo data only on this device.</p>
+      </div>
+    </section>
+
+    <section class="view" id="learnView">
+      <div class="page-heading"><p class="eyebrow">YOUR LEARNING PATH</p><h1>Learn Reiki</h1><p>Explore the programmes and view the fee for each level.</p></div>
+      <div class="course-list" id="courseList"></div>
+    </section>
+
+    <section class="view" id="courseView">
+      <button class="back-btn" data-view="learn">← All courses</button>
+      <div class="page-heading"><p class="eyebrow">REIKI PROGRAMME</p><h1 id="courseTitle">Course</h1><p id="courseDescription"></p></div>
+      <div class="content-card">
+        <div class="price-line"><span>Course fee</span><strong id="coursePrice">Set by admin</strong></div>
+        <p id="courseAccessNote" class="small-note">Course access is granted after verified payment and enrollment.</p>
+        <button class="primary-btn full" id="enrollBtn">Continue to payment</button>
+      </div>
+      <div class="content-card">
+        <h2>Course lessons</h2>
+        <div id="lessonList"><p class="small-note">Enroll to access the learning materials.</p></div>
+      </div>
+    </section>
+
+    <section class="view" id="paymentView">
+      <button class="back-btn" data-view="learn">← Back to courses</button>
+      <div class="page-heading"><p class="eyebrow">SECURE CHECKOUT</p><h1>Payment</h1><p>Select an available payment method.</p></div>
+      <div class="content-card">
+        <p class="eyebrow">SELECTED COURSE</p>
+        <h2 id="paymentCourseName">Reiki Level 1</h2>
+        <div class="price-line"><span>Amount payable</span><strong id="paymentAmount">Set by admin</strong></div>
+        <div class="method-list">
+          <label class="method"><input type="radio" name="paymethod" value="UPI" checked><span class="method-icon">▦</span><span><b>UPI</b><small>Google Pay, PhonePe, Paytm and supported UPI apps</small></span></label>
+          <label class="method"><input type="radio" name="paymethod" value="Debit/Credit Card"><span class="method-icon">▣</span><span><b>Debit / Credit Card</b><small>Subject to gateway support</small></span></label>
+          <label class="method"><input type="radio" name="paymethod" value="Net Banking"><span class="method-icon">⌂</span><span><b>Net Banking</b><small>Participating banks</small></span></label>
+          <label class="method"><input type="radio" name="paymethod" value="QR / Other"><span class="method-icon">▧</span><span><b>QR / Other methods</b><small>Only if enabled in the live payment gateway</small></span></label>
+        </div>
+        <button class="primary-btn full" id="payNowBtn">Proceed to secure payment</button>
+        <p class="disclaimer">Demo only: this button does not collect money. A live gateway and server-side payment verification must be connected before launch.</p>
+      </div>
+    </section>
+
+    <section class="view" id="enrollmentsView">
+      <div class="page-heading"><p class="eyebrow">YOUR JOURNEY</p><h1>My Enrollments</h1></div>
+      <div class="content-card" id="myEnrollments"><p class="small-note">Sign in to view your course enrollments.</p></div>
+    </section>
+
+    <section class="view" id="paymentsView">
+      <div class="page-heading"><p class="eyebrow">TRANSACTION RECORDS</p><h1>Payment History</h1></div>
+      <div class="content-card" id="paymentHistory"><p class="small-note">Sign in to view payment records.</p></div>
+    </section>
+
+    <section class="view" id="profileView">
+      <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>My Profile</h1></div>
+      <div class="content-card" id="profileDetails"><p class="small-note">Sign in to view your profile.</p></div>
+      <button class="secondary-btn full hidden" id="signOutBtn">Sign out</button>
+    </section>
+
+    <section class="view" id="videoView">
+      <button class="back-btn" data-view="home">← Back home</button>
+      <div class="page-heading"><p class="eyebrow">TODAY'S SESSION</p><h1 id="videoTitle">Free Reiki</h1></div>
+      <div class="video-frame"><video id="dailyVideo" controls playsinline></video></div>
+      <p class="small-note" id="videoCaption">Today's scheduled session.</p>
+    </section>
+
+    <section class="view" id="adminView">
+      <div class="page-heading"><p class="eyebrow">PRIVATE AREA</p><h1>Admin Control Panel</h1><p>Local prototype only. Production admin access must be secured on the backend.</p></div>
+      <div class="content-card">
+        <h2>Schedule free daily videos</h2>
+        <form id="videoForm">
+          <label>Video title<input name="title" required placeholder="Example: Daily Reiki – Day 1"></label>
+          <label>Scheduled date<input name="date" type="date" required></label>
+          <label>Choose video file<input name="video" type="file" accept="video/*" required></label>
+          <button class="primary-btn full" type="submit">Add scheduled video</button>
+        </form>
+        <div id="scheduledVideos" class="admin-list"></div>
+      </div>
+      <div class="content-card">
+        <h2>Course prices</h2>
+        <p class="small-note">Set a separate fee for each level. These demo prices are stored on this device only.</p>
+        <form id="priceForm">
+          <div id="priceInputs"></div>
+          <button class="primary-btn full" type="submit">Save course fees</button>
+        </form>
+      </div>
+      <div class="content-card">
+        <h2>Learning content</h2>
+        <form id="lessonForm">
+          <label>Course level<select name="course" id="lessonCourse"></select></label>
+          <label>Lesson title<input name="title" required placeholder="Lesson title"></label>
+          <label>Instruction / description<textarea name="description" rows="4" required placeholder="Write the learning instruction..."></textarea></label>
+          <label>Optional video file<input name="video" type="file" accept="video/*"></label>
+          <button class="primary-btn full" type="submit">Add lesson</button>
+        </form>
+        <div id="adminLessons" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>✧ COSMIC REIKI</span><span>ENERGY · HARMONY · POSITIVITY</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
