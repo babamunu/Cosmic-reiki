@@ -1,7 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 // Firebase account authentication and cloud member profiles.
 // Courses, prices, lessons, videos, enrollments and payment history remain local demo data.
 const firebaseConfig = {
@@ -16,7 +15,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const COURSES = [
+let COURSES = [
   {id:"level1",name:"Level 1 – Reiki",desc:"Introduction to Reiki and foundational learning.",symbol:"✧"},
   {id:"level2",name:"Level 2 – Reiki",desc:"Further techniques and practitioner development.",symbol:"☼"},
   {id:"level3",name:"Level 3 – Reiki",desc:"Advanced Reiki learning and practice.",symbol:"◇"},
@@ -34,7 +33,44 @@ let selectedCourse="level1", currentUser=null, currentProfile=null, brandTaps=0;
 function toast(message){const el=$("#toast");if(!el)return;el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2800)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function userKey(){return currentUser?.uid||"guest"}
-function prices(){return {...DEFAULT_PRICES,...store.get("prices",{})}}
+function prices(){
+  return Object.fromEntries(
+    COURSES.map(c => [c.id, Number(c.price) || 0])
+  );
+}
+async function loadCourses(){
+  try {
+    const snap = await getDocs(collection(db, "courses"));
+
+    const cloudCourses = snap.docs.map(d => {
+      const x = d.data();
+      return {
+        id: String(x.id || d.id),
+        name: String(x.name || d.id),
+        desc: String(x.desc || ""),
+        symbol: String(x.symbol || "✧"),
+        price: Number(x.price) || 0,
+        active: x.active !== false,
+        order: Number(x.order) || 999
+      };
+    });
+
+    const activeCourses = cloudCourses
+      .filter(c => c.active)
+      .sort((a, b) => a.order - b.order);
+
+    if (activeCourses.length > 0) {
+      COURSES = activeCourses;
+    }
+
+    renderCourses();
+
+  } catch (error) {
+    console.error("Course loading error:", error);
+    toast("Could not load courses from Firestore.");
+    renderCourses();
+  }
+}
 function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function formatDate(k){return k?new Date(k+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):""}
 function closeDrawer(){$("#drawer")?.classList.add("hidden");$("#scrim")?.classList.add("hidden")}
@@ -78,5 +114,5 @@ function bindEvents(){
   document.querySelector(".brand")?.addEventListener("click",e=>{e.preventDefault();brandTaps++;if(brandTaps>=5){brandTaps=0;if(prompt("Demo admin PIN (1234):")==="1234")go("admin");else toast("Incorrect demo PIN.")}else go("home")});
 }
 
-bindEvents();setAccountButton();updateHome();renderCourses();setAuthMode("register");
+bindEvents();setAccountButton();updateHome();loadCourses();setAuthMode("register");
 onAuthStateChanged(auth,async user=>{currentUser=user||null;currentProfile=null;if(user)await loadProfile(user);setAccountButton();updateHome();renderCourses();const active=document.querySelector(".view.active")?.id;if(active==="profileView")renderProfile();if(active==="enrollmentsView")renderEnrollments();if(active==="paymentsView")renderPayments()});
