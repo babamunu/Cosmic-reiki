@@ -71,6 +71,27 @@ async function loadCourses(){
     renderCourses();
   }
 }
+async function isAdminUser(){
+  if (!currentUser) return false;
+
+  try {
+    const snap = await getDoc(
+      doc(db, "admins", currentUser.uid)
+    );
+
+    if (!snap.exists()) return false;
+
+    const data = snap.data();
+
+    return data.uid === currentUser.uid
+      && data.role === "admin"
+      && data.active === true;
+
+  } catch (error) {
+    console.error("Admin verification error:", error);
+    return false;
+  }
+}
 function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function formatDate(k){return k?new Date(k+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):""}
 function closeDrawer(){$("#drawer")?.classList.add("hidden");$("#scrim")?.classList.add("hidden")}
@@ -110,9 +131,27 @@ function bindEvents(){
   $("#priceForm")?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget),p={};COURSES.forEach(c=>p[c.id]=Math.max(0,Number(f.get(c.id)||0)));if(store.set("prices",p)){renderAdmin();renderCourses();toast("Demo course fees saved on this device.")}});
   $("#lessonForm")?.addEventListener("submit",e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),lessons=store.get("lessons",[]);const file=f.get("video");lessons.push({course:String(f.get("course")||""),title:String(f.get("title")||"").trim(),description:String(f.get("description")||"").trim(),videoName:file instanceof File?file.name:""});if(store.set("lessons",lessons)){form.reset();renderAdmin();toast("Lesson details saved on this device.")}});
   document.querySelectorAll(".back-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view||"home")));
-  // Demo-only shortcut; PIN 1234 is NOT secure and must be removed before public launch.
-  document.querySelector(".brand")?.addEventListener("click",e=>{e.preventDefault();brandTaps++;if(brandTaps>=5){brandTaps=0;if(prompt("Demo admin PIN (1234):")==="1234")go("admin");else toast("Incorrect demo PIN.")}else go("home")});
-}
+  document.querySelector(".brand")?.addEventListener("click",async e=>{
+  e.preventDefault();
+  brandTaps++;
 
-bindEvents();setAccountButton();updateHome();loadCourses();setAuthMode("register");
-onAuthStateChanged(auth,async user=>{currentUser=user||null;currentProfile=null;if(user)await loadProfile(user);setAccountButton();updateHome();renderCourses();const active=document.querySelector(".view.active")?.id;if(active==="profileView")renderProfile();if(active==="enrollmentsView")renderEnrollments();if(active==="paymentsView")renderPayments()});
+  if(brandTaps>=5){
+    brandTaps=0;
+
+    if(!currentUser){
+      toast("Please sign in first.");
+      go("auth");
+      setAuthMode("signin");
+      return;
+    }
+
+    if(await isAdminUser()){
+      go("admin");
+    }else{
+      toast("You are not authorised to access the admin panel.");
+      go("home");
+    }
+  }else{
+    go("home");
+  }
+});
